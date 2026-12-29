@@ -3,7 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Pemberitahuan Layanan') — YOTA Short Link</title>
+    <meta name="theme-color" content="#144D29">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <title>@yield('title', 'Pemberitahuan Layanan') — SIYOTA Short Link</title>
     <style>
         :root {
             --yota-forest: #0F401F;
