@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Pemberitahuan Layanan') — YOTA Short Link</title>
+    <style>
+        :root {
+            --yota-forest: #0F401F;
+            --yota-moss: #1B5E32;
+            --yota-lime: #C5E86C;
+            --yota-cream: #F6F8F5;
+            --yota-ink: #111F16;
+            --yota-muted: #52665A;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: radial-gradient(circle at top right, #e6f2e9 0%, var(--yota-cream) 55%, #eef4f0 100%);
+            color: var(--yota-ink);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            border: 1px solid rgba(15, 64, 31, 0.12);
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(15, 64, 31, 0.08);
+            overflow: hidden;
+        }
+        .top-bar {
+            height: 6px;
+            background: linear-gradient(90deg, var(--yota-forest), var(--yota-moss), var(--yota-lime));
+        }
+        .body {
+            padding: 36px 32px 32px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--yota-forest);
+            background: #EDF5EF;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+        .icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: #F0F7F2;
+            color: var(--yota-forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 18px;
+        }
+        h1 {
+            font-size: 22px;
+            line-height: 1.3;
+            font-weight: 800;
+            color: var(--yota-ink);
+            margin-bottom: 10px;
+        }
+        p.desc {
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: var(--yota-muted);
+            margin-bottom: 18px;
+        }
+        .hint {
+            background: #F7FAF8;
+            border-left: 3px solid var(--yota-forest);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #2B4234;
+            margin-bottom: 24px;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.12s ease, opacity 0.12s ease;
+        }
+        .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-primary {
+            background: var(--yota-forest);
+            color: #ffffff;
+        }
+        .btn-secondary {
+            background: #EDF3EE;
+            color: var(--yota-forest);
+        }
+        .footer {
+            padding: 14px 32px;
+            background: #FAFBF9;
+            border-top: 1px solid rgba(15, 64, 31, 0.08);
+            font-size: 12px;
+            color: #6B7E72;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .footer a { color: var(--yota-forest); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="top-bar"></div>
+        <div class="body">
+            <div class="brand">SIYOTA Short Link · p.siyota.or.id</div>
+            <div class="icon-wrap" aria-hidden="true">@yield('icon', 'ℹ️')</div>
+            <h1>@yield('heading', 'Terjadi Kendala Saat Memproses Permintaan')</h1>
+            <p class="desc">@yield('message', 'Sistem tidak dapat memproses permintaan Anda saat ini.')</p>
+            @hasSection('hint')
+                <div class="hint">@yield('hint')</div>
+            @endif
+            <div class="actions">
+                @yield('actions')
+                <a href="{{ url('/') }}" class="btn btn-primary">Kembali ke Beranda</a>
+                <a href="https://siyota.or.id" class="btn btn-secondary">Portal SIYOTA</a>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Yayasan Yota Wujudkan Asa</span>
+            <a href="https://siyota.or.id/tentang-kami/kontak">Butuh Bantuan? Hubungi Tim YOTA</a>
+        </div>
+    </main>
+</body>
+</html>

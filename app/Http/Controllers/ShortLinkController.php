@@ -67,6 +67,13 @@ class ShortLinkController extends Controller
             'utm_campaign' => ['nullable', 'string', 'max:80'],
             'expires_at' => ['nullable', 'date'],
             'max_clicks' => ['nullable', 'integer', 'min:1'],
+        ], [
+            'target_url.required' => 'URL tujuan wajib diisi.',
+            'target_url.url' => 'URL tujuan harus diawali dengan https:// atau http:// yang valid.',
+            'slug.alpha_dash' => 'Slug hanya boleh berisi huruf, angka, tanda hubung (-), atau garis bawah (_).',
+            'slug.not_in' => 'Nama slug tersebut dicadangkan oleh sistem. Silakan gunakan nama lain.',
+            'slug.unique' => 'Slug tersebut sudah dipakai oleh tautan lain. Silakan pilih slug lain.',
+            'workspace_type.required' => 'Kategori workspace wajib dipilih.',
         ]);
 
         $slug = strtolower(trim((string) ($validated['slug'] ?? '')));
@@ -74,13 +81,19 @@ class ShortLinkController extends Controller
             $slug = Str::lower(Str::random(6));
         }
 
-        ShortLink::create([
-            ...$validated,
-            'slug' => $slug,
-            'owner_core_user_id' => $user->core_user_id,
-            'owner_name' => $user->full_name,
-            'is_active' => true,
-        ]);
+        try {
+            ShortLink::create([
+                ...$validated,
+                'slug' => $slug,
+                'owner_core_user_id' => $user->core_user_id,
+                'owner_name' => $user->full_name,
+                'is_active' => true,
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->withInput()->with('flash_error', 'Tautan belum dapat disimpan karena kendala teknis pada penyimpanan data. Silakan coba lagi beberapa saat lagi.');
+        }
 
         return back()->with('flash_success', "Tautan pendek /{$slug} berhasil dibuat.");
     }
