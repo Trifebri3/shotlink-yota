@@ -136,7 +136,13 @@
         <div class="top-bar"></div>
         <div class="body">
             <div class="brand">SIYOTA Short Link · p.siyota.or.id</div>
-            <div class="icon-wrap" aria-hidden="true">@yield('icon', 'ℹ️')</div>
+            <div class="icon-wrap" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+            </div>
             <h1>@yield('heading', 'Terjadi Kendala Saat Memproses Permintaan')</h1>
             <p class="desc">@yield('message', 'Sistem tidak dapat memproses permintaan Anda saat ini.')</p>
             @hasSection('hint')
