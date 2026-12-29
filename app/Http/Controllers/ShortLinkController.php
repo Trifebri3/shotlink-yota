@@ -60,7 +60,7 @@ class ShortLinkController extends Controller
 
         $validated = $request->validate([
             'target_url' => ['required', 'url', 'max:2000'],
-            'slug' => ['nullable', 'alpha_dash', 'min:2', 'max:80', Rule::notIn(self::RESERVED_SLUGS), Rule::unique('short_links', 'slug')],
+            'slug' => ['required', 'alpha_dash', 'min:2', 'max:80', Rule::notIn(self::RESERVED_SLUGS), Rule::unique('short_links', 'slug')],
             'title' => ['nullable', 'string', 'max:180'],
             'workspace_type' => ['required', Rule::in(['personal', 'organization', 'project', 'campaign'])],
             'workspace_ref' => ['nullable', 'string', 'max:120'],
@@ -72,16 +72,15 @@ class ShortLinkController extends Controller
         ], [
             'target_url.required' => 'URL tujuan wajib diisi.',
             'target_url.url' => 'URL tujuan harus diawali dengan https:// atau http:// yang valid.',
+            'slug.required' => 'Custom slug wajib diisi (misal: volunteer-2027).',
             'slug.alpha_dash' => 'Slug hanya boleh berisi huruf, angka, tanda hubung (-), atau garis bawah (_).',
+            'slug.min' => 'Slug minimal terdiri dari 2 karakter.',
             'slug.not_in' => 'Nama slug tersebut dicadangkan oleh sistem. Silakan gunakan nama lain.',
             'slug.unique' => 'Slug tersebut sudah dipakai oleh tautan lain. Silakan pilih slug lain.',
             'workspace_type.required' => 'Kategori workspace wajib dipilih.',
         ]);
 
-        $slug = strtolower(trim((string) ($validated['slug'] ?? '')));
-        if ($slug === '') {
-            $slug = Str::lower(Str::random(6));
-        }
+        $slug = strtolower(trim((string) $validated['slug']));
 
         try {
             ShortLink::create([

@@ -152,8 +152,9 @@ export default function Dashboard({ links = [], stats = {} }) {
                                 type="text"
                                 value={form.data.slug}
                                 onChange={(e) => form.setData('slug', e.target.value)}
-                                placeholder="custom-slug (opsional)"
+                                placeholder="custom-slug (wajib, misal: volunteer-2027)"
                                 className="flex-1 bg-white px-3 py-2.5 text-sm focus:outline-none"
+                                required
                             />
                         </div>
                         <input
