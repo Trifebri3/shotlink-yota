@@ -7,6 +7,8 @@ use App\Models\ShortLink;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response as HttpResponse;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -132,6 +134,44 @@ class ShortLinkController extends Controller
         }
 
         return back()->with('flash_success', "{$created} tautan pendek berhasil dibuat sekaligus.");
+    }
+
+    public function downloadQr(Request $request, ShortLink $link): HttpResponse|RedirectResponse
+    {
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $format = strtolower((string) $request->query('format', 'png')) === 'svg' ? 'svg' : 'png';
+        $shortUrl = rtrim((string) config('app.url'), '/').'/'.$link->slug;
+
+        $qrEndpoint = 'https://api.qrserver.com/v1/create-qr-code/?'.http_build_query([
+            'size' => '1000x1000',
+            'margin' => 24,
+            'color' => '144D29',
+            'bgcolor' => 'FFFFFF',
+            'format' => $format,
+            'data' => $shortUrl,
+        ]);
+
+        try {
+            $res = Http::timeout(15)->get($qrEndpoint);
+            if (! $res->successful()) {
+                return back()->with('flash_error', 'Gagal mengunduh gambar QR Code saat ini. Silakan coba lagi.');
+            }
+
+            $safeSlug = preg_replace('/[^a-zA-Z0-9\-_]/', '-', $link->slug) ?: 'yota-link';
+            $mime = $format === 'svg' ? 'image/svg+xml' : 'image/png';
+
+            return response($res->body(), 200, [
+                'Content-Type' => $mime,
+                'Content-Disposition' => "attachment; filename=\"qr-{$safeSlug}.{$format}\"",
+                'Cache-Control' => 'private, max-age=300',
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->with('flash_error', 'Layanan pembuat QR Code sedang tidak dapat dijangkau. Silakan coba beberapa saat lagi.');
+        }
     }
 
     public function toggle(Request $request, ShortLink $link): RedirectResponse

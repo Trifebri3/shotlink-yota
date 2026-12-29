@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Head, router, useForm, usePage } from '@inertiajs/react';
 import LinkLayout from '../Layouts/LinkLayout';
-import { BarChart3, Check, Copy, Link2, Plus, Power, QrCode, Trash2 } from 'lucide-react';
+import { BarChart3, Check, Copy, Download, Link2, Plus, Power, QrCode, Trash2 } from 'lucide-react';
 
 const workspaceLabels = {
     personal: 'Pribadi',
@@ -246,14 +246,33 @@ export default function Dashboard({ links = [], stats = {} }) {
                 {/* Simple QR Modal */}
                 {qrLink && (
                     <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4" onClick={() => setQrLink(null)}>
-                        <div className="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4" onClick={(e) => e.stopPropagation()}>
-                            <h3 className="font-bold text-slate-900">QR Code — p.siyota.or.id/{qrLink.slug}</h3>
+                        <div className="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+                            <div>
+                                <h3 className="font-bold text-slate-900">QR Code — p.siyota.or.id/{qrLink.slug}</h3>
+                                {qrLink.title && <p className="text-xs text-slate-500 mt-1">{qrLink.title}</p>}
+                            </div>
                             <img
-                                src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=144D29&data=${encodeURIComponent(`${appUrl}/${qrLink.slug}`)}`}
-                                alt="QR Code"
-                                className="mx-auto rounded-xl border border-slate-200 p-2"
+                                src={`https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&color=144D29&data=${encodeURIComponent(`${appUrl}/${qrLink.slug}`)}`}
+                                alt={`QR Code ${qrLink.slug}`}
+                                className="mx-auto rounded-xl border border-slate-200 p-2 bg-white"
                             />
-                            <button onClick={() => setQrLink(null)} className="w-full py-2.5 rounded-xl bg-[#144D29] text-white text-sm font-bold">
+                            <div className="grid grid-cols-2 gap-2.5">
+                                <a
+                                    href={`/links/${qrLink.id}/qr?format=png`}
+                                    download={`qr-${qrLink.slug}.png`}
+                                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#144D29] text-white text-xs font-bold hover:bg-[#0D381E] transition"
+                                >
+                                    <Download className="w-4 h-4" /> Unduh PNG (HD)
+                                </a>
+                                <a
+                                    href={`/links/${qrLink.id}/qr?format=svg`}
+                                    download={`qr-${qrLink.slug}.svg`}
+                                    className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[#144D29] text-xs font-bold hover:bg-emerald-100 transition"
+                                >
+                                    <Download className="w-4 h-4" /> Unduh SVG
+                                </a>
+                            </div>
+                            <button onClick={() => setQrLink(null)} className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
                                 Tutup
                             </button>
                         </div>

@@ -15,6 +15,7 @@ Route::get('/', [ShortLinkController::class, 'dashboard'])->name('p.dashboard');
 Route::middleware('auth')->group(function (): void {
     Route::post('/links', [ShortLinkController::class, 'store'])->name('p.links.store');
     Route::post('/links/bulk', [ShortLinkController::class, 'bulkStore'])->name('p.links.bulk');
+    Route::get('/links/{link}/qr', [ShortLinkController::class, 'downloadQr'])->name('p.links.qr');
     Route::patch('/links/{link}/toggle', [ShortLinkController::class, 'toggle'])->name('p.links.toggle');
     Route::delete('/links/{link}', [ShortLinkController::class, 'destroy'])->name('p.links.destroy');
 });
