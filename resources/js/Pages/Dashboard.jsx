@@ -13,7 +13,7 @@ const workspaceLabels = {
 export default function Dashboard({ links = [], stats = {} }) {
     const { props } = usePage();
     const user = props.auth?.user ?? null;
-    const appUrl = props.appUrl ?? 'https://p.siyota.org';
+    const appUrl = props.appUrl ?? 'https://p.siyota.or.id';
     const demoAuthEnabled = Boolean(props.demoAuthEnabled);
 
     const [filterWs, setFilterWs] = useState('all');
@@ -41,11 +41,11 @@ export default function Dashboard({ links = [], stats = {} }) {
     if (!user) {
         return (
             <LinkLayout>
-                <Head title="SIYOTA Short Link (p.siyota.org)" />
+                <Head title="SIYOTA Short Link (p.siyota.or.id)" />
                 <div className="rounded-3xl bg-gradient-to-br from-[#0D381E] to-[#1D6B3B] text-white p-8 sm:p-10 space-y-5 shadow-lg">
                     <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold">SIYOTA INTERNAL · SHORT LINK SERVICE</span>
                     <h1 className="text-3xl font-extrabold">Pemendek Tautan, QR Code &amp; Campaign Analytics</h1>
-                    <p className="text-sm text-emerald-100/90">Kelola short link resmi seperti <code>p.siyota.org/magang</code>, <code>p.siyota.org/volunteer</code>, dan tautan proyek dengan kepemilikan berbasis workspace.</p>
+                    <p className="text-sm text-emerald-100/90">Kelola short link resmi seperti <code>p.siyota.or.id/magang</code>, <code>p.siyota.or.id/volunteer</code>, dan tautan proyek dengan kepemilikan berbasis workspace.</p>
                     <div className="flex flex-wrap gap-3">
                         <a href="/auth/login" className="px-6 py-3 rounded-xl bg-white text-[#0D381E] text-sm font-bold">Masuk dengan Google (YOTA ID) →</a>
                         {demoAuthEnabled && (
@@ -86,7 +86,7 @@ export default function Dashboard({ links = [], stats = {} }) {
             <div className="space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h1 className="text-2xl font-bold text-slate-900">SIYOTA Short Link (p.siyota.org)</h1>
+                        <h1 className="text-2xl font-bold text-slate-900">SIYOTA Short Link (p.siyota.or.id)</h1>
                         <p className="text-sm text-slate-600">Workspace-based short URL, QR Code otomatis, UTM tracking, dan REST API internal.</p>
                     </div>
                     <button
@@ -122,7 +122,7 @@ export default function Dashboard({ links = [], stats = {} }) {
                             rows={4}
                             value={bulkForm.data.bulk_lines}
                             onChange={(e) => bulkForm.setData('bulk_lines', e.target.value)}
-                            placeholder={"https://form.siyota.org/f/magang-2027, magang27, Pendaftaran Magang\nhttps://hub.siyota.org/kegiatan, event-yota, Daftar Kegiatan"}
+                            placeholder={"https://form.siyota.or.id/f/magang-2027, magang27, Pendaftaran Magang\nhttps://hub.siyota.or.id/kegiatan, event-yota, Daftar Kegiatan"}
                             className="w-full rounded-xl border border-slate-200 p-3 text-xs font-mono"
                             required
                         />
@@ -142,12 +142,12 @@ export default function Dashboard({ links = [], stats = {} }) {
                             type="url"
                             value={form.data.target_url}
                             onChange={(e) => form.setData('target_url', e.target.value)}
-                            placeholder="https://form.siyota.org/f/pendaftaran..."
+                            placeholder="https://form.siyota.or.id/f/pendaftaran..."
                             className="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm"
                             required
                         />
                         <div className="flex items-center rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
-                            <span className="px-3 text-xs font-mono text-slate-500">p.siyota.org/</span>
+                            <span className="px-3 text-xs font-mono text-slate-500">p.siyota.or.id/</span>
                             <input
                                 type="text"
                                 value={form.data.slug}
@@ -211,7 +211,7 @@ export default function Dashboard({ links = [], stats = {} }) {
                                 <div className="min-w-0">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <a href={`/${link.slug}`} target="_blank" rel="noreferrer" className="font-mono font-bold text-sm text-[#144D29] hover:underline">
-                                            p.siyota.org/{link.slug}
+                                            p.siyota.or.id/{link.slug}
                                         </a>
                                         <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#144D29] text-[10px] font-bold">
                                             {workspaceLabels[link.workspace_type] ?? link.workspace_type}
@@ -247,7 +247,7 @@ export default function Dashboard({ links = [], stats = {} }) {
                 {qrLink && (
                     <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4" onClick={() => setQrLink(null)}>
                         <div className="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-4" onClick={(e) => e.stopPropagation()}>
-                            <h3 className="font-bold text-slate-900">QR Code — p.siyota.org/{qrLink.slug}</h3>
+                            <h3 className="font-bold text-slate-900">QR Code — p.siyota.or.id/{qrLink.slug}</h3>
                             <img
                                 src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=144D29&data=${encodeURIComponent(`${appUrl}/${qrLink.slug}`)}`}
                                 alt="QR Code"

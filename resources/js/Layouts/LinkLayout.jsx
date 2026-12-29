@@ -5,7 +5,7 @@ import { ExternalLink, Link2, LogIn, LogOut } from 'lucide-react';
 export default function LinkLayout({ children }) {
     const { props } = usePage();
     const user = props.auth?.user ?? null;
-    const accessUrl = props.accessUrl ?? 'https://access.siyota.org';
+    const accessUrl = props.accessUrl ?? 'https://access.siyota.or.id';
 
     if (!user) {
         return (

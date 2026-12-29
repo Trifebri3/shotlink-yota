@@ -22,9 +22,9 @@ class DatabaseSeeder extends Seeder
         );
 
         $samples = [
-            ['slug' => 'magang', 'target_url' => 'https://form.siyota.org/f/magang-siyota-2027', 'title' => 'Pendaftaran Magang SIYOTA 2027', 'workspace_type' => 'campaign', 'workspace_ref' => 'Recruitment 2027', 'utm_campaign' => 'magang2027'],
-            ['slug' => 'volunteer', 'target_url' => 'https://hub.siyota.org/bergabung', 'title' => 'Rekrutmen Volunteer YOTA', 'workspace_type' => 'organization', 'workspace_ref' => 'YOTA Hub', 'utm_campaign' => 'volunteer'],
-            ['slug' => 'yota2027', 'target_url' => 'https://siyota.org/transparansi-dampak', 'title' => 'Portal Transparansi & Dampak YOTA 2027', 'workspace_type' => 'project', 'workspace_ref' => 'PRJ-YSBA-2026', 'utm_campaign' => 'transparansi'],
+            ['slug' => 'magang', 'target_url' => 'https://form.siyota.or.id/f/magang-siyota-2027', 'title' => 'Pendaftaran Magang SIYOTA 2027', 'workspace_type' => 'campaign', 'workspace_ref' => 'Recruitment 2027', 'utm_campaign' => 'magang2027'],
+            ['slug' => 'volunteer', 'target_url' => 'https://hub.siyota.or.id/bergabung', 'title' => 'Rekrutmen Volunteer YOTA', 'workspace_type' => 'organization', 'workspace_ref' => 'YOTA Hub', 'utm_campaign' => 'volunteer'],
+            ['slug' => 'yota2027', 'target_url' => 'https://siyota.or.id/transparansi-dampak', 'title' => 'Portal Transparansi & Dampak YOTA 2027', 'workspace_type' => 'project', 'workspace_ref' => 'PRJ-YSBA-2026', 'utm_campaign' => 'transparansi'],
         ];
 
         foreach ($samples as $s) {

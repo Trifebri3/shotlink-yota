@@ -24,7 +24,7 @@ class ShortLinkServiceTest extends TestCase
         $this->assertSame(0, $link->clicks_count);
 
         $resp = $this->get('/magang');
-        $resp->assertRedirect('https://form.siyota.org/f/magang-siyota-2027?utm_campaign=magang2027');
+        $resp->assertRedirect('https://form.siyota.or.id/f/magang-siyota-2027?utm_campaign=magang2027');
 
         $this->assertSame(1, $link->fresh()->clicks_count);
         $this->assertDatabaseCount('link_clicks', 1);
@@ -32,12 +32,12 @@ class ShortLinkServiceTest extends TestCase
 
     public function test_service_api_creates_short_link_with_valid_token(): void
     {
-        $this->postJson('/api/v1/links', ['target_url' => 'https://form.siyota.org/f/test'])
+        $this->postJson('/api/v1/links', ['target_url' => 'https://form.siyota.or.id/f/test'])
             ->assertStatus(401);
 
         $this->withHeader('X-SIYOTA-SERVICE-KEY', config('yota.service_token'))
             ->postJson('/api/v1/links', [
-                'target_url' => 'https://form.siyota.org/f/volunteer-2027',
+                'target_url' => 'https://form.siyota.or.id/f/volunteer-2027',
                 'slug' => 'vol2027',
                 'workspace_type' => 'campaign',
             ])
@@ -50,7 +50,7 @@ class ShortLinkServiceTest extends TestCase
         $user = LinkUser::firstOrFail();
 
         $this->actingAs($user)->post('/links', [
-            'target_url' => 'https://siyota.org',
+            'target_url' => 'https://siyota.or.id',
             'slug' => 'beranda-yota',
             'workspace_type' => 'organization',
         ])->assertRedirect();

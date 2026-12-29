@@ -22,7 +22,7 @@ class ShortLinkController extends Controller
         if (! $user) {
             // Semua tim internal cukup 1x login lewat SIYOTA Access
             if (! app()->environment('testing')) {
-                return redirect()->away(rtrim((string) config('yota.access_url', 'https://access.siyota.org'), '/').'/?next=p');
+                return redirect()->away(rtrim((string) config('yota.access_url', 'https://access.siyota.or.id'), '/').'/?next=p');
             }
 
             return Inertia::render('Dashboard', [
